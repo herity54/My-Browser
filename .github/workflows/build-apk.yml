@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract BottomNavBrowser_v17.zip
+      - name: Extract BottomNavBrowser_v18.zip
         run: |
           mkdir -p extracted
-          unzip -o BottomNavBrowser_v17.zip -d extracted
+          unzip -o BottomNavBrowser_v18.zip -d extracted
           PROJECT_DIR=$(dirname "$(find extracted -name 'settings.gradle.kts' | head -n 1)")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
@@ -37,5 +37,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BottomNavBrowser-v17-debug-apk
+          name: BottomNavBrowser-v18-debug-apk
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
